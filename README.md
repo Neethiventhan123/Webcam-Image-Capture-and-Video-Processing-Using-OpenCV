@@ -43,10 +43,9 @@ Resize the frame and rotate it using OpenCV functions, then display the processe
 ## 💻 Program
 
 ### Developed By:
-**Name:** ____________________________  
+**Name:** Neethiventhan.n
 
-### Register No:
-____________________________  
+### Register No:212223100038
 
 ---
 
@@ -54,15 +53,120 @@ ____________________________
 
 ### i) Write the frame as JPG image
 Captured image is saved as `captured_image.jpg`
+import cv2
+import matplotlib.pyplot as plt
+from IPython.display import clear_output
+import time
 
 ### ii) Display the video
-Live webcam video is displayed
+cap = cv2.VideoCapture(0)
+
+ret, frame = cap.read()
+
+if ret:
+    cv2.imwrite("captured_frame.jpg", frame)
+
+cap.release()
+
+captured_image = cv2.imread("captured_frame.jpg")
+
+plt.imshow(captured_image[:, :, ::-1])
+plt.title("Captured Frame")
+plt.axis("off")
+plt.show()
+
+cap = cv2.VideoCapture(0)
+
+for i in range(50):
+    ret, frame = cap.read()
+
+    if not ret:
+        break
+
+    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
+    clear_output(wait=True)
+    plt.imshow(frame_rgb)
+    plt.axis("off")
+    plt.show()
+
+    time.sleep(0.05)
+
+cap.release()
+
+<img width="617" height="457" alt="Screenshot 2026-07-28 175057" src="https://github.com/user-attachments/assets/50f174ee-678d-43b9-85b3-b616ba9fce18" />
 
 ### iii) Display the video by resizing the window
 Video is shown in resized resolution (640 × 480)
+cap = cv2.VideoCapture(0)
+
+for i in range(50):
+    ret, frame = cap.read()
+
+    if not ret:
+        break
+
+    resized_frame = cv2.resize(frame, (100, 150))
+
+    frame_rgb = cv2.cvtColor(resized_frame, cv2.COLOR_BGR2RGB)
+
+    clear_output(wait=True)
+    plt.imshow(frame_rgb)
+    plt.axis("off")
+    plt.show()
+
+    time.sleep(0.05)
+
+cap.release()
+<img width="621" height="456" alt="Screenshot 2026-07-28 175259" src="https://github.com/user-attachments/assets/21a8297a-89f7-414e-adcc-4f2b5bd6f5bc" />
+cap = cv2.VideoCapture(0)
+
+for i in range(50):
+    ret, frame = cap.read()
+
+    if not ret:
+        break
+
+    resized_frame = cv2.resize(frame, (100, 150))
+
+    frame_rgb = cv2.cvtColor(resized_frame, cv2.COLOR_BGR2RGB)
+
+    clear_output(wait=True)
+    plt.imshow(frame_rgb)
+    plt.axis("off")
+    plt.show()
+
+    time.sleep(0.05)
+
+cap.release()
+<img width="305" height="461" alt="image" src="https://github.com/user-attachments/assets/51cb2a19-c158-422f-ad7e-7966b7a467dc" />
+
+
 
 ### iv) Rotate and display the video
 Video is displayed after rotation (90° clockwise)
+cap = cv2.VideoCapture(0)
+
+for i in range(50):
+    ret, frame = cap.read()
+
+    if not ret:
+        break
+
+    rotated_frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
+
+    frame_rgb = cv2.cvtColor(rotated_frame, cv2.COLOR_BGR2RGB)
+
+    clear_output(wait=True)
+    plt.imshow(frame_rgb)
+    plt.axis("off")
+    plt.show()
+
+    time.sleep(0.05)
+
+cap.release()
+<img width="348" height="460" alt="Screenshot 2026-07-28 175448" src="https://github.com/user-attachments/assets/199f8adf-03ec-4eaa-bb42-54cbafe51ceb" />
+
 
 ---
 
